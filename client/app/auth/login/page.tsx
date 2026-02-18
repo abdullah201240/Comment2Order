@@ -1,100 +1,170 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Eye, EyeOff, ArrowRight } from "lucide-react";
 
 export default function LoginPage() {
+  const router = useRouter();
+  const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setTimeout(() => {
+      router.push("/dashboard");
+    }, 1500);
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#F5F5F5] via-white to-[#F5F5F5] p-4">
-      <Card className="w-full max-w-md bg-white border-0 shadow-2xl">
-        <CardHeader className="text-center pb-2">
-          <div className="flex justify-center mb-4">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="relative w-16 h-16">
-                <Image 
-                  src="/logo.png" 
-                  alt="Comment2Order Logo" 
-                  width={64} 
-                  height={64}
-                  className="object-contain"
-                />
-              </div>
-            </Link>
-          </div>
-          <CardTitle className="text-2xl font-bold text-[#424242]">Welcome Back</CardTitle>
-          <CardDescription className="text-[#757575]">
-            Sign in to your Comment2Order account
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="pt-4">
-          <form className="space-y-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#F5F5F5] via-white to-[#F5F5F5] p-4 relative overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#1976D2]/10 rounded-full blur-3xl animate-pulse-glow"></div>
+        <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-[#FF9800]/10 rounded-full blur-3xl animate-pulse-glow delay-300"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-[#1976D2]/5 to-[#FF9800]/5 rounded-full blur-3xl animate-rotate-slow"></div>
+        
+        {/* Floating Particles */}
+        <div className="absolute top-32 left-20 w-3 h-3 bg-[#1976D2] rounded-full animate-float opacity-40"></div>
+        <div className="absolute top-48 right-32 w-2 h-2 bg-[#FF9800] rounded-full animate-float-delayed opacity-40"></div>
+        <div className="absolute bottom-32 left-1/3 w-4 h-4 bg-[#1976D2]/30 rounded-full animate-float opacity-30"></div>
+        <div className="absolute bottom-48 right-1/4 w-2 h-2 bg-[#FF9800]/50 rounded-full animate-float-delayed opacity-30"></div>
+      </div>
+      
+      {/* Login Card */}
+      <div className="w-full max-w-md relative z-10 animate-scale-in">
+        {/* Logo */}
+        <div className="text-center mb-8">
+          <Link href="/" className="inline-flex items-center gap-3 group">
+            <div className="relative w-14 h-14 bg-gradient-to-br from-[#1976D2] to-[#1565C0] rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+              <Image 
+                src="/logo.png" 
+                alt="Comment2Order" 
+                width={32} 
+                height={32}
+                className="object-contain brightness-0 invert"
+              />
+            </div>
+            <span className="text-2xl font-bold bg-gradient-to-r from-[#1976D2] to-[#424242] bg-clip-text text-transparent">
+              Comment2Order
+            </span>
+          </Link>
+        </div>
+        
+        {/* Card */}
+        <div className="bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-white/50">
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Email */}
             <div className="space-y-2">
               <label htmlFor="email" className="text-sm font-medium text-[#424242]">
-                Email Address
+                Email
               </label>
               <Input 
                 id="email" 
                 type="email" 
                 placeholder="your@email.com" 
-                className="border-[#e0e0e0] h-11"
+                className="border-[#e0e0e0] h-12 rounded-xl bg-white/50 focus:bg-white focus:border-[#1976D2] focus:ring-[#1976D2]/20 transition-all"
               />
             </div>
+            
+            {/* Password */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label htmlFor="password" className="text-sm font-medium text-[#424242]">
                   Password
                 </label>
-                <Link href="/auth/forgot-password" className="text-sm text-[#1976D2] hover:underline">
-                  Forgot password?
+                <Link 
+                  href="/auth/forgot-password" 
+                  className="text-xs text-[#1976D2] hover:text-[#1565C0] transition-colors"
+                >
+                  Forgot?
                 </Link>
               </div>
-              <Input 
-                id="password" 
-                type="password" 
-                placeholder="••••••••" 
-                className="border-[#e0e0e0] h-11"
-              />
+              <div className="relative">
+                <Input 
+                  id="password" 
+                  type={showPassword ? "text" : "password"} 
+                  placeholder="Enter password" 
+                  className="border-[#e0e0e0] h-12 pr-12 rounded-xl bg-white/50 focus:bg-white focus:border-[#1976D2] focus:ring-[#1976D2]/20 transition-all"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#757575] hover:text-[#1976D2] transition-colors"
+                >
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
             </div>
+            
+            {/* Submit */}
             <Button 
               type="submit" 
-              className="w-full bg-[#1976D2] hover:bg-[#1565C0] text-white h-11 font-medium"
+              disabled={isLoading}
+              className="w-full bg-gradient-to-r from-[#1976D2] to-[#1565C0] hover:from-[#1565C0] hover:to-[#1976D2] text-white h-12 font-medium rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 group relative overflow-hidden"
             >
-              Sign In
+              <span className="relative z-10 flex items-center justify-center gap-2">
+                {isLoading ? (
+                  <>
+                    <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                    </svg>
+                    Signing in...
+                  </>
+                ) : (
+                  <>
+                    Sign In
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </>
+                )}
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
             </Button>
           </form>
-
+          
+          {/* Divider */}
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[#e0e0e0]" />
+              <div className="w-full border-t border-[#e0e0e0]/50" />
             </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white px-2 text-[#757575]">Or continue with</span>
+            <div className="relative flex justify-center">
+              <span className="bg-white px-3 text-xs text-[#757575]">or</span>
             </div>
           </div>
-
+          
+          {/* Facebook */}
           <Button 
+            type="button"
             variant="outline" 
-            className="w-full border-[#e0e0e0] text-[#424242] hover:bg-[#F5F5F5] h-11"
+            className="w-full border-[#1877F2] text-[#1877F2] hover:bg-[#1877F2] hover:text-white h-12 rounded-xl transition-all duration-300"
           >
-            <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 mr-3" viewBox="0 0 24 24">
               <path
                 fill="currentColor"
-                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
               />
             </svg>
             Continue with Facebook
           </Button>
-        </CardContent>
-        <CardFooter className="justify-center pb-6">
-          <p className="text-sm text-[#757575]">
-            Don't have an account?{" "}
-            <Link href="/auth/register" className="text-[#1976D2] hover:underline font-medium">
-              Sign up free
+          
+          {/* Sign Up */}
+          <p className="text-center text-sm text-[#757575] mt-6">
+            New here?{" "}
+            <Link 
+              href="/auth/register" 
+              className="text-[#1976D2] hover:text-[#1565C0] font-medium transition-colors"
+            >
+              Create account
             </Link>
           </p>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }
